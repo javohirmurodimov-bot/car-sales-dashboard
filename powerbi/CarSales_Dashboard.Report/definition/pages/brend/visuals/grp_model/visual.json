@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "grp_model",
+  "position": {
+    "x": 156,
+    "y": 14,
+    "z": 2100,
+    "width": 1740,
+    "height": 1050,
+    "tabOrder": 2100
+  },
+  "visualGroup": {
+    "displayName": "Model View",
+    "groupMode": "ScaleMode"
+  },
+  "isHidden": true
+}

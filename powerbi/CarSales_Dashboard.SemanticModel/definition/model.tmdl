@@ -1,0 +1,23 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+annotation PBI_QueryOrder = ["CsvPath","Sales","State","_Measures"]
+
+ref table Sales
+ref table State
+ref table Calendar
+ref table 'MMR Margin'
+ref table 'Price Class'
+ref table 'Trend davri'
+ref table _Measures
+
+ref cultureInfo en-US

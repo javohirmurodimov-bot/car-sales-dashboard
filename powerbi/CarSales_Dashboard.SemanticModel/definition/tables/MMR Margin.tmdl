@@ -1,0 +1,24 @@
+table 'MMR Margin'
+	lineageTag: 74d9d200-2b7d-5efb-9203-1a824bda7b9d
+
+	column 'MMR Margin'
+		dataType: double
+		formatString: 0%
+		lineageTag: 936d7d3c-49f0-503e-aac0-2b5ec16774f9
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MMR Margin]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition 'MMR Margin' = calculated
+		mode: import
+		source =
+				SELECTCOLUMNS ( GENERATESERIES ( 1, 20, 1 ), "MMR Margin", DIVIDE ( [Value], 100 ) )
+
+	annotation PBI_Id = 3c239905879357a5b50bdfb5af8c7b4f

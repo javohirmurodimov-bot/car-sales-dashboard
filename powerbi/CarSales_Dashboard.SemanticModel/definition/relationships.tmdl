@@ -1,0 +1,7 @@
+relationship bd4d1002-0343-5eee-bd90-951f54c8b01e
+	fromColumn: Sales.saledate
+	toColumn: Calendar.Date
+
+relationship f24fb98c-57d5-5c58-815b-18ea316a6011
+	fromColumn: Sales.state
+	toColumn: State.state

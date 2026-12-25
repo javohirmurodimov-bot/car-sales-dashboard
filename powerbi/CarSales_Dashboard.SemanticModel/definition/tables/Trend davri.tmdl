@@ -1,0 +1,50 @@
+table 'Trend davri'
+	lineageTag: 931ce04e-b0b0-5989-8825-845839deed52
+
+	column 'Trend davri'
+		dataType: string
+		lineageTag: b4c3c8f1-07f7-57f5-999a-d5eb7715e011
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Trend davri Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Trend davri Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Trend davri Fields'
+		dataType: string
+		isHidden
+		lineageTag: 54916a35-c32e-593a-b539-7207ad79aac0
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Trend davri Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Trend davri Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 299993e5-e0fe-5e04-930f-230635173e3e
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Trend davri' = calculated
+		mode: import
+		source =
+				{
+				    ( "Oylik", NAMEOF ( 'Calendar'[Year Month] ), 0 ),
+				    ( "Choraklik", NAMEOF ( 'Calendar'[Year Quarter] ), 1 )
+				}
+
+	annotation PBI_Id = 5b983039f9fa5f50b895520ea989132b

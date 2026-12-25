@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "CarSales_Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "5d1c7a40-9be3-4f0c-8a55-2e6f3b7c9d10"
+  }
+}

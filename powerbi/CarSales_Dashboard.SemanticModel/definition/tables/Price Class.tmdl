@@ -1,0 +1,30 @@
+table 'Price Class'
+	lineageTag: b9cdc988-3d94-5f39-b35e-ba8e7cf9d31f
+
+	column 'Price Class'
+		dataType: string
+		lineageTag: df9c5a0b-d467-5e63-9cde-997fc84ac4bc
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Price Class]
+		sortByColumn: 'Class No'
+
+		annotation SummarizationSetBy = User
+
+	column 'Class No'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: cbad7da7-4d13-5698-ba20-869d06791ed8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Class No]
+
+		annotation SummarizationSetBy = User
+
+	partition 'Price Class' = calculated
+		mode: import
+		source =
+				DATATABLE ( "Price Class", STRING, "Class No", INTEGER, { { "Underpriced", 1 }, { "Fair", 2 }, { "Overpriced", 3 } } )
+
+	annotation PBI_Id = e102b62796a35ccfb7985cf83721cf54

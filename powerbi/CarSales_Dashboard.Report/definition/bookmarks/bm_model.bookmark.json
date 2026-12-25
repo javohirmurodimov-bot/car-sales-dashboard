@@ -1,0 +1,26 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.2.0/schema.json",
+  "displayName": "Model View",
+  "name": "bm_model",
+  "options": {
+    "targetVisualNames": [],
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "brend",
+    "sections": {
+      "brend": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "grp_brend": {
+            "isHidden": true
+          },
+          "grp_model": {
+            "isHidden": false
+          }
+        }
+      }
+    }
+  }
+}

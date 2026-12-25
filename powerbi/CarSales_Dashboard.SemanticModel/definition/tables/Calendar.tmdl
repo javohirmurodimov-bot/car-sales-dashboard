@@ -1,0 +1,115 @@
+table Calendar
+	lineageTag: 521470d8-926a-5d06-b847-d4cae01683d7
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		formatString: dd.mm.yyyy
+		lineageTag: 33ea74fc-80bb-5bed-9ada-2479da9007eb
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+		isKey
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: bf0cdf08-7d5e-5b93-9c8f-46c38cfe1318
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = User
+
+	column Quarter
+		dataType: string
+		lineageTag: c79fffd1-b281-5cb0-baa1-b03846661808
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Quarter]
+
+		annotation SummarizationSetBy = User
+
+	column 'Month Name'
+		dataType: string
+		lineageTag: 9c44c5eb-c8b6-5782-b3cc-25696593e149
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month Name]
+		sortByColumn: 'Month No'
+
+		annotation SummarizationSetBy = User
+
+	column 'Month No'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 58c3b3ad-53bb-5cf7-baba-3584f0f38131
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month No]
+
+		annotation SummarizationSetBy = User
+
+	column 'Year Month'
+		dataType: string
+		lineageTag: 76f3f974-0996-596a-9064-f5c40e672348
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year Month]
+		sortByColumn: 'Year Month No'
+
+		annotation SummarizationSetBy = User
+
+	column 'Year Quarter'
+		dataType: string
+		lineageTag: 8aad2b4c-39e6-516b-8268-fad9897969fd
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year Quarter]
+		sortByColumn: 'Year Quarter No'
+
+		annotation SummarizationSetBy = User
+
+	column 'Year Month No'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 941e7159-11fd-523d-9133-3ca5c8d896b4
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year Month No]
+
+		annotation SummarizationSetBy = User
+
+	column 'Year Quarter No'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f7245e43-8fdb-54aa-af6a-db67c4cc86da
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year Quarter No]
+
+		annotation SummarizationSetBy = User
+
+	partition Calendar = calculated
+		mode: import
+		source =
+				ADDCOLUMNS (
+				    CALENDAR ( DATE ( YEAR ( MIN ( Sales[saledate] ) ), 1, 1 ), EOMONTH ( MAX ( Sales[saledate] ), 0 ) ),
+				    "Year", YEAR ( [Date] ),
+				    "Quarter", "Q" & QUARTER ( [Date] ),
+				    "Month Name", FORMAT ( [Date], "MMMM", "en-US" ),
+				    "Month No", MONTH ( [Date] ),
+				    "Year Month", FORMAT ( [Date], "yyyy-MM" ),
+				    "Year Quarter", YEAR ( [Date] ) & " Q" & QUARTER ( [Date] ),
+				    "Year Month No", YEAR ( [Date] ) * 100 + MONTH ( [Date] ),
+				    "Year Quarter No", YEAR ( [Date] ) * 10 + QUARTER ( [Date] )
+				)
+
+	annotation PBI_Id = fbd78ff232f8501e845c9c224c3af1a2

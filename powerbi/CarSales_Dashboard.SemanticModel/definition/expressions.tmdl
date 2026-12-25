@@ -1,0 +1,4 @@
+expression CsvPath = "C:\Users\Asus\Documents\car_prices.csv" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: dade8bbe-0072-511a-aef2-265ebe248845
+
+	annotation PBI_ResultType = Text

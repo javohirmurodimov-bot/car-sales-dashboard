@@ -1,0 +1,211 @@
+table _Measures
+	lineageTag: 72360cb9-f210-5999-bd04-d8d89e9a6d16
+
+	/// TZ: SUM of sellingprice
+	measure 'Total Sales Revenue' =
+			SUM ( Sales[sellingprice] )
+		formatString: \$#,0
+		displayFolder: 1. KPI
+		lineageTag: fdee2ab7-f1e7-53a3-af8f-aa5118c6b007
+
+	/// TZ: COUNT of VIN
+	measure 'Total Cars Sold' =
+			COUNT ( Sales[vin] )
+		formatString: #,0
+		displayFolder: 1. KPI
+		lineageTag: 8d02cfd5-e9f5-50a1-b3e8-892a5f9b9e04
+
+	/// TZ: o'rtacha sotish narxi
+	measure 'Average Selling Price' =
+			AVERAGE ( Sales[sellingprice] )
+		formatString: \$#,0
+		displayFolder: 1. KPI
+		lineageTag: 9d4992db-a1d0-56bf-97d7-cb9e4fff1602
+
+	/// TZ: o'rtacha holat (1-49 shkala)
+	measure 'Average Car Condition' =
+			AVERAGE ( Sales[condition] )
+		formatString: 0.0
+		displayFolder: 1. KPI
+		lineageTag: 8394ef4a-707b-552c-a87c-e3af92b4c344
+
+	/// TZ: o'rtacha odometr (999999 chiqarilgan)
+	measure 'Average Odometer Reading' =
+			AVERAGE ( Sales[odometer] )
+		formatString: #,0
+		displayFolder: 1. KPI
+		lineageTag: 3870e10f-bad4-5e74-8e38-d7283a77a546
+
+	/// TZ: (sellingprice - mmr) / mmr, yig'indilar nisbati
+	measure '% Difference vs MMR' =
+			VAR Baza = FILTER ( Sales, NOT ISBLANK ( Sales[mmr] ) )
+			RETURN
+			    DIVIDE ( SUMX ( Baza, Sales[sellingprice] - Sales[mmr] ), SUMX ( Baza, Sales[mmr] ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 1. KPI
+		lineageTag: db43c019-ce71-535c-8a93-2d6ceaa6dad0
+
+	/// TZ: MMR dan yuqori narxda sotilgan mashinalar soni
+	measure 'Cars Sold Above MMR' =
+			COUNTROWS ( FILTER ( Sales, NOT ISBLANK ( Sales[mmr] ) && Sales[sellingprice] > Sales[mmr] ) )
+		formatString: #,0
+		displayFolder: 2. DAX measures
+		lineageTag: 0446e949-f916-57a4-99ec-5df1430dcdb1
+
+	/// TZ: MMR dan yuqori narxda sotilganlar foizi
+	measure '% Above MMR Price' =
+			DIVIDE ( [Cars Sold Above MMR], COUNTROWS ( FILTER ( Sales, NOT ISBLANK ( Sales[mmr] ) ) ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 2. DAX measures
+		lineageTag: 4e057044-923c-5bc1-acc8-59a103ae370e
+
+	/// TZ: brend bo'yicha o'rtacha narx; model qatorida ham brend o'rtachasini ko'rsatadi
+	measure 'Avg Selling Price by Make' =
+			CALCULATE ( [Average Selling Price], ALLSELECTED ( Sales ), VALUES ( Sales[make] ) )
+		formatString: \$#,0
+		displayFolder: 2. DAX measures
+		lineageTag: 9cdf4ba3-c162-5805-b058-71857efbb53d
+
+	/// Brendning savdo hajmi bo'yicha o'rni
+	measure 'Make Rank' =
+			IF ( ISINSCOPE ( Sales[make] ), RANKX ( ALLSELECTED ( Sales[make] ), [Total Cars Sold],, DESC, DENSE ) )
+		formatString: 0
+		displayFolder: 2. DAX measures
+		lineageTag: 5efb8183-34e6-5aea-a9aa-8274ac95cd5e
+
+	/// TZ: savdo hajmi bo'yicha top 5 brend
+	measure 'Top 5 Brands Cars Sold' =
+			IF ( [Make Rank] <= 5, [Total Cars Sold] )
+		formatString: #,0
+		displayFolder: 2. DAX measures
+		lineageTag: 2e005e02-f701-51db-bd30-3ab61ba49a73
+
+	/// TZ: kuzov turi bo'yicha o'rtacha holat
+	measure 'Avg Condition by Body Type' =
+			CALCULATE ( [Average Car Condition], ALLSELECTED ( Sales ), VALUES ( Sales[Body Group] ) )
+		formatString: 0.0
+		displayFolder: 2. DAX measures
+		lineageTag: 89140ba4-fc84-5056-89bd-b21b91b989c0
+
+	/// TZ: transmissiya turi bo'yicha savdo
+	measure 'Sales by Transmission Type' =
+			CALCULATE ( [Total Sales Revenue], ALLSELECTED ( Sales ), VALUES ( Sales[transmission] ) )
+		formatString: \$#,0
+		displayFolder: 2. DAX measures
+		lineageTag: ccbada23-7512-58f7-99c4-b893287d54f8
+
+	/// TZ: narxning MMR dan og'ishi (Variance), $
+	measure 'Price Deviation from MMR' =
+			SUMX ( FILTER ( Sales, NOT ISBLANK ( Sales[mmr] ) ), Sales[sellingprice] - Sales[mmr] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: 2. DAX measures
+		lineageTag: 70f878b3-5085-57c3-8d1f-45096f52491d
+
+	/// Bitta mashinaga to'g'ri keladigan og'ish, $
+	measure 'Price Deviation per Car' =
+			DIVIDE ( [Price Deviation from MMR], COUNTROWS ( FILTER ( Sales, NOT ISBLANK ( Sales[mmr] ) ) ) )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: 2. DAX measures
+		lineageTag: 226e4b20-395a-5a6f-a641-a3b58f759519
+
+	/// Oldingi oy daromadi
+	measure 'Revenue Previous Month' =
+			CALCULATE ( [Total Sales Revenue], DATEADD ( 'Calendar'[Date], -1, MONTH ) )
+		formatString: \$#,0
+		displayFolder: 3. Time intelligence
+		lineageTag: 8bd6d0a3-fc96-555d-9071-67667be5cbc8
+
+	/// Oldingi oyga nisbatan o'zgarish
+	measure 'Revenue MoM %' =
+			VAR Oldingi = [Revenue Previous Month]
+			RETURN
+			    IF ( NOT ISBLANK ( Oldingi ) && NOT ISBLANK ( [Total Sales Revenue] ), DIVIDE ( [Total Sales Revenue] - Oldingi, Oldingi ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 3. Time intelligence
+		lineageTag: 07724d95-d129-55a2-b336-da64f1cd7b00
+
+	/// Yil boshidan jami
+	measure 'Revenue YTD' =
+			TOTALYTD ( [Total Sales Revenue], 'Calendar'[Date] )
+		formatString: \$#,0
+		displayFolder: 3. Time intelligence
+		lineageTag: ab0b8d00-881e-5d09-981f-d14b3d3f041d
+
+	/// What-if: tanlangan chegara, standart 5%
+	measure 'MMR Margin Value' =
+			SELECTEDVALUE ( 'MMR Margin'[MMR Margin], 0.05 )
+		formatString: 0%
+		displayFolder: 4. Bonus
+		lineageTag: 7e33603c-3f36-5827-bb6b-5e6f83f08e1d
+
+	/// RANKX: eng ko'p sotilgan modellar reytingi
+	measure 'Model Rank' =
+			IF (
+			    ISINSCOPE ( Sales[model] ),
+			    RANKX ( ALLSELECTED ( Sales[make], Sales[model] ), [Total Cars Sold],, DESC, DENSE )
+			)
+		formatString: 0
+		displayFolder: 4. Bonus
+		lineageTag: d4625798-5f63-5eff-9554-7d085980b27d
+
+	/// DAX tasnif: Fair / Overpriced / Underpriced
+	measure 'Price Status' =
+			VAR Farq = [% Difference vs MMR]
+			VAR Chegara = [MMR Margin Value]
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( Farq ), BLANK (), Farq > Chegara, "Overpriced", Farq < - Chegara, "Underpriced", "Fair" )
+		displayFolder: 4. Bonus
+		lineageTag: ebdb32ed-f342-587b-a9ad-387d4e4d035f
+
+	/// Har bir mashina alohida tasniflanadi, chegara what-if slayseridan
+	measure 'Cars by Price Class' =
+			VAR Chegara = [MMR Margin Value]
+			VAR Sinf = SELECTEDVALUE ( 'Price Class'[Price Class] )
+			RETURN
+			    SWITCH (
+			        Sinf,
+			        "Overpriced", CALCULATE ( COUNTROWS ( Sales ), KEEPFILTERS ( Sales[MMR Diff %] > Chegara ) ),
+			        "Underpriced", CALCULATE ( COUNTROWS ( Sales ), KEEPFILTERS ( Sales[MMR Diff %] < - Chegara && NOT ISBLANK ( Sales[MMR Diff %] ) ) ),
+			        "Fair", CALCULATE ( COUNTROWS ( Sales ), KEEPFILTERS ( Sales[MMR Diff %] >= - Chegara && Sales[MMR Diff %] <= Chegara && NOT ISBLANK ( Sales[MMR Diff %] ) ) ),
+			        COUNTROWS ( FILTER ( Sales, NOT ISBLANK ( Sales[mmr] ) ) )
+			    )
+		formatString: #,0
+		displayFolder: 4. Bonus
+		lineageTag: f676d266-3ed5-52bd-8410-04319c0e73af
+
+	/// MMR dan yuqori - yashil, past - qizil
+	measure 'Deviation Color' =
+			IF ( [% Difference vs MMR] >= 0, "#0F8F72", "#D9480F" )
+		displayFolder: 5. Dizayn
+		lineageTag: 78767df8-5f67-59c7-9b4c-d57f5cdea215
+
+	/// Treemap uchun bitta rang
+	measure 'Bitta rang' =
+			"#1C6E9E"
+		displayFolder: 5. Dizayn
+		lineageTag: 3cc65979-31ae-5e88-a407-cafa9d740652
+
+	/// Drill-through va tooltip sarlavhasi
+	measure 'Selected Car Title' =
+			VAR Mk = SELECTEDVALUE ( Sales[make], "Barcha brendlar" )
+			VAR Md = SELECTEDVALUE ( Sales[model] )
+			RETURN
+			    Mk & IF ( ISBLANK ( Md ), "", " " & Md )
+		displayFolder: 5. Dizayn
+		lineageTag: 64fb2a0c-2bc1-5b1c-81f8-29a8687ea902
+
+	column Ustun
+		dataType: string
+		isHidden
+		lineageTag: cf16b8d1-29dd-5afb-b32e-09c287985007
+		summarizeBy: none
+		sourceColumn: Ustun
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source =
+				#table ( type table [Ustun = text], {} )
+
+	annotation PBI_ResultType = Table

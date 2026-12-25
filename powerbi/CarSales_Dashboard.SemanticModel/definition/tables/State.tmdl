@@ -1,0 +1,86 @@
+table State
+	lineageTag: 7370c7b1-2477-58d5-89c7-75a77fe1fdbf
+
+	column state
+		dataType: string
+		isHidden
+		lineageTag: baae9bba-a57b-54ed-86e0-a6af9c6c55f9
+		summarizeBy: none
+		sourceColumn: state
+		isKey
+
+		annotation SummarizationSetBy = User
+
+	column 'State Name'
+		dataType: string
+		lineageTag: 63a674ab-27af-5cec-8a5f-a4a821e9833e
+		summarizeBy: none
+		sourceColumn: State Name
+
+		annotation SummarizationSetBy = User
+
+	column Country
+		dataType: string
+		lineageTag: 63958ce3-3f9b-5254-9b5a-deac8c18e17c
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = User
+
+	column Location
+		dataType: string
+		lineageTag: e8d6f8b4-1bd5-5f8a-9fd8-164d53a8b974
+		summarizeBy: none
+		sourceColumn: Location
+		dataCategory: StateOrProvince
+
+		annotation SummarizationSetBy = User
+
+	partition State = m
+		mode: import
+		source =
+				let
+				    Jadval = #table ( type table [ state = text, #"State Name" = text, Country = text, Location = text ], {
+				        { "AL", "Alabama", "United States", "Alabama, United States" },
+				        { "AZ", "Arizona", "United States", "Arizona, United States" },
+				        { "CA", "California", "United States", "California, United States" },
+				        { "CO", "Colorado", "United States", "Colorado, United States" },
+				        { "FL", "Florida", "United States", "Florida, United States" },
+				        { "GA", "Georgia", "United States", "Georgia, United States" },
+				        { "HI", "Hawaii", "United States", "Hawaii, United States" },
+				        { "IL", "Illinois", "United States", "Illinois, United States" },
+				        { "IN", "Indiana", "United States", "Indiana, United States" },
+				        { "LA", "Louisiana", "United States", "Louisiana, United States" },
+				        { "MA", "Massachusetts", "United States", "Massachusetts, United States" },
+				        { "MD", "Maryland", "United States", "Maryland, United States" },
+				        { "MI", "Michigan", "United States", "Michigan, United States" },
+				        { "MN", "Minnesota", "United States", "Minnesota, United States" },
+				        { "MO", "Missouri", "United States", "Missouri, United States" },
+				        { "MS", "Mississippi", "United States", "Mississippi, United States" },
+				        { "NC", "North Carolina", "United States", "North Carolina, United States" },
+				        { "NE", "Nebraska", "United States", "Nebraska, United States" },
+				        { "NJ", "New Jersey", "United States", "New Jersey, United States" },
+				        { "NM", "New Mexico", "United States", "New Mexico, United States" },
+				        { "NV", "Nevada", "United States", "Nevada, United States" },
+				        { "NY", "New York", "United States", "New York, United States" },
+				        { "OH", "Ohio", "United States", "Ohio, United States" },
+				        { "OK", "Oklahoma", "United States", "Oklahoma, United States" },
+				        { "OR", "Oregon", "United States", "Oregon, United States" },
+				        { "PA", "Pennsylvania", "United States", "Pennsylvania, United States" },
+				        { "SC", "South Carolina", "United States", "South Carolina, United States" },
+				        { "TN", "Tennessee", "United States", "Tennessee, United States" },
+				        { "TX", "Texas", "United States", "Texas, United States" },
+				        { "UT", "Utah", "United States", "Utah, United States" },
+				        { "VA", "Virginia", "United States", "Virginia, United States" },
+				        { "WA", "Washington", "United States", "Washington, United States" },
+				        { "WI", "Wisconsin", "United States", "Wisconsin, United States" },
+				        { "PR", "Puerto Rico", "United States", "Puerto Rico" },
+				        { "AB", "Alberta", "Canada", "Alberta, Canada" },
+				        { "NS", "Nova Scotia", "Canada", "Nova Scotia, Canada" },
+				        { "ON", "Ontario", "Canada", "Ontario, Canada" },
+				        { "QC", "Quebec", "Canada", "Quebec, Canada" }
+				    } )
+				in
+				    Jadval
+
+	annotation PBI_ResultType = Table

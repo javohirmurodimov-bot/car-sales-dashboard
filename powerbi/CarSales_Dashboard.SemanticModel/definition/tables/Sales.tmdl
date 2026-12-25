@@ -1,0 +1,240 @@
+table Sales
+	lineageTag: 20e7983b-b798-5d2b-9a45-fd6585cbca26
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 70841471-3fd2-5644-a511-68ecc37d38ff
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = User
+
+	column make
+		dataType: string
+		lineageTag: 8b36bf9b-efca-5aea-9092-9e2364e05359
+		summarizeBy: none
+		sourceColumn: make
+
+		annotation SummarizationSetBy = User
+
+	column model
+		dataType: string
+		lineageTag: 876581e5-3197-5fc2-afbb-6906c8580975
+		summarizeBy: none
+		sourceColumn: model
+
+		annotation SummarizationSetBy = User
+
+	column trim
+		dataType: string
+		lineageTag: 902d556f-8a8a-5b9e-9e30-739fad44685a
+		summarizeBy: none
+		sourceColumn: trim
+
+		annotation SummarizationSetBy = User
+
+	column body
+		dataType: string
+		lineageTag: 2539cbd3-b08c-54b7-ae1b-bdd3dc828fe8
+		summarizeBy: none
+		sourceColumn: body
+
+		annotation SummarizationSetBy = User
+
+	column 'Body Group'
+		dataType: string
+		lineageTag: 099e91c2-fedc-56b3-847c-6019b0a762f8
+		summarizeBy: none
+		sourceColumn: Body Group
+
+		annotation SummarizationSetBy = User
+
+	column transmission
+		dataType: string
+		lineageTag: d2b10a42-a620-5d7a-98f1-2e673c6f0bb2
+		summarizeBy: none
+		sourceColumn: transmission
+
+		annotation SummarizationSetBy = User
+
+	column vin
+		dataType: string
+		lineageTag: 13774728-cb88-5939-9448-534db097c9ed
+		summarizeBy: none
+		sourceColumn: vin
+
+		annotation SummarizationSetBy = User
+
+	column state
+		dataType: string
+		lineageTag: 13a02ed1-24b3-58f2-80f2-a6904e80eef1
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = User
+
+	column condition
+		dataType: double
+		formatString: 0.0
+		lineageTag: 6d6d8ed8-b445-501d-a38e-4a830d99a33a
+		summarizeBy: none
+		sourceColumn: condition
+
+		annotation SummarizationSetBy = User
+
+	column odometer
+		dataType: double
+		formatString: #,0
+		lineageTag: c7c489a8-49d7-5bdb-8e7f-6d0255e65a23
+		summarizeBy: none
+		sourceColumn: odometer
+
+		annotation SummarizationSetBy = User
+
+	column color
+		dataType: string
+		lineageTag: c2948af2-fe6a-5660-a721-ce5b9cdc54e6
+		summarizeBy: none
+		sourceColumn: color
+
+		annotation SummarizationSetBy = User
+
+	column interior
+		dataType: string
+		lineageTag: a2aae790-3450-59f7-905a-1cad25d2afc6
+		summarizeBy: none
+		sourceColumn: interior
+
+		annotation SummarizationSetBy = User
+
+	column seller
+		dataType: string
+		lineageTag: f0a7889a-85b5-50d2-81a6-1ef082510def
+		summarizeBy: none
+		sourceColumn: seller
+
+		annotation SummarizationSetBy = User
+
+	column mmr
+		dataType: double
+		formatString: \$#,0
+		lineageTag: cb90347a-fff5-5267-afa6-c928ffb2adc0
+		summarizeBy: none
+		sourceColumn: mmr
+
+		annotation SummarizationSetBy = User
+
+	column sellingprice
+		dataType: double
+		formatString: \$#,0
+		lineageTag: 1f030d2d-aab3-5980-b929-d412f05974c0
+		summarizeBy: none
+		sourceColumn: sellingprice
+
+		annotation SummarizationSetBy = User
+
+	column saledate
+		dataType: dateTime
+		formatString: dd.mm.yyyy
+		lineageTag: fd94dc23-5fdd-501f-8f90-6baa04adb9c8
+		summarizeBy: none
+		sourceColumn: saledate
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Sale Month' = FORMAT ( Sales[saledate], "MMM yyyy" )
+		dataType: string
+		lineageTag: d708a887-90fa-5b96-a16e-4d3026159ca8
+		summarizeBy: none
+		sortByColumn: 'Sale Month No'
+
+		annotation SummarizationSetBy = User
+
+	column 'Sale Month No' = YEAR ( Sales[saledate] ) * 100 + MONTH ( Sales[saledate] )
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 561c70c4-9d16-52b7-85f9-7d95ed10e00b
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column 'Price Category' = SWITCH ( TRUE (), Sales[sellingprice] < 10000, "Low", Sales[sellingprice] <= 20000, "Medium", "High" )
+		dataType: string
+		lineageTag: 96c48b5f-5cb6-5a62-af6a-a5fd543d8684
+		summarizeBy: none
+		sortByColumn: 'Price Category No'
+
+		annotation SummarizationSetBy = User
+
+	column 'Price Category No' = SWITCH ( TRUE (), Sales[sellingprice] < 10000, 1, Sales[sellingprice] <= 20000, 2, 3 )
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8115610c-8ae6-5624-8e8d-bfd645111d73
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column 'MMR Diff %' = DIVIDE ( Sales[sellingprice] - Sales[mmr], Sales[mmr] )
+		dataType: double
+		formatString: 0.0%
+		lineageTag: c012a2b8-f2ef-5140-8b2e-34d13d2c7d7d
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	partition Sales = m
+		mode: import
+		source =
+				let
+				    Manba = Csv.Document ( File.Contents ( CsvPath ), [ Delimiter = ",", Columns = 16, Encoding = 65001, QuoteStyle = QuoteStyle.Csv ] ),
+				    Sarlavha = Table.PromoteHeaders ( Manba, [ PromoteAllScalars = true ] ),
+				    // 26 ta qatorda ustunlar surilgan (state ichida VIN turibdi) - yaroqsiz
+				    Surilmagan = Table.SelectRows ( Sarlavha, each Text.Length ( [state] ) = 2 ),
+				    // TZ 7: make, model, sellingprice bo'sh qatorlar chiqariladi
+				    Toza = Table.SelectRows ( Surilmagan, each [make] <> "" and [model] <> "" and [sellingprice] <> "" ),
+				    BoshNull = Table.ReplaceValue ( Toza, "", null, Replacer.ReplaceValue, { "condition", "odometer", "mmr", "body", "transmission", "color", "interior", "trim", "vin" } ),
+				    Turlar = Table.TransformColumnTypes ( BoshNull, { { "year", Int64.Type }, { "condition", type number }, { "odometer", type number }, { "mmr", type number }, { "sellingprice", type number } }, "en-US" ),
+				    // make: katta-kichik harf va qisqartmalar bitta nomga keltiriladi
+				    MakeLugat = [ vw = "Volkswagen", mercedes = "Mercedes-Benz", #"mercedes-b" = "Mercedes-Benz", landrover = "Land Rover", #"chev truck" = "Chevrolet", #"ford truck" = "Ford", #"ford tk" = "Ford", #"dodge tk" = "Dodge", #"gmc truck" = "GMC", #"mazda tk" = "Mazda", #"hyundai tk" = "Hyundai", bmw = "BMW", gmc = "GMC", mini = "MINI", fiat = "FIAT" ],
+				    Make = Table.TransformColumns ( Turlar, { { "make", each Record.FieldOrDefault ( MakeLugat, Text.Lower ( _ ), Text.Proper ( _ ) ), type text } } ),
+				    // model: bir xil modelning eng ko'p uchragan yozilishi olinadi (Altima / altima)
+				    ModelGuruh = Table.Group ( Table.AddColumn ( Table.SelectColumns ( Toza, { "model" } ), "mk", each Text.Lower ( [model] ), type text ), { "mk" }, { { "nom", each List.Mode ( [model] ), type text } } ),
+				    ModelLugat = Record.FromList ( ModelGuruh[nom], ModelGuruh[mk] ),
+				    ModelTayyor = Table.TransformColumns ( Make, { { "model", each Record.Field ( ModelLugat, Text.Lower ( _ ) ), type text } } ),
+				    BodyLugat = [ suv = "SUV", supercrew = "SuperCrew", supercab = "SuperCab", #"crewmax cab" = "CrewMax Cab", #"regular-cab" = "Regular Cab", #"cts coupe" = "CTS Coupe", #"cts wagon" = "CTS Wagon", #"cts-v coupe" = "CTS-V Coupe", #"cts-v wagon" = "CTS-V Wagon", #"tsx sport wagon" = "TSX Sport Wagon" ],
+				    Matn = Table.TransformColumns ( ModelTayyor, {
+				        { "body", each if _ = null then "Noma'lum" else Record.FieldOrDefault ( BodyLugat, Text.Lower ( _ ), Text.Proper ( _ ) ), type text },
+				        { "transmission", each if _ = null then "Noma'lum" else Text.Proper ( _ ), type text },
+				        { "color", each if _ = null or _ = "—" then "Noma'lum" else Text.Proper ( _ ), type text },
+				        { "interior", each if _ = null or _ = "—" then "Noma'lum" else Text.Proper ( _ ), type text },
+				        // "nissan-infiniti lt" va "nissan infiniti lt" - bitta sotuvchi
+				        { "seller", each Text.Proper ( Text.Replace ( Text.Replace ( Text.Trim ( _ ), "-", " " ), "  ", " " ) ), type text },
+				        { "state", each Text.Upper ( _ ), type text },
+				        // 999999 - odometr o'qilmagani belgisi, o'rtachani buzadi
+				        { "odometer", each if _ = 999999 then null else _, type number },
+				        // "Tue Dec 16 2014 12:30:00 GMT-0800 (PST)" -> 2014-12-16 (auksionning mahalliy sanasi)
+				        { "saledate", each Date.FromText ( Text.Middle ( _, 4, 11 ), [ Format = "MMM dd yyyy", Culture = "en-US" ] ), type date }
+				    } ),
+				    // 45 xil kuzov nomi diagramma uchun 9 guruhga yig'iladi; slayserda asl body qoladi
+				    Guruh = Table.AddColumn ( Matn, "Body Group", each
+				        let b = Text.Lower ( [body] ) in
+				        if b = "noma'lum" then "Noma'lum"
+				        else if Text.Contains ( b, "sedan" ) then "Sedan"
+				        else if b = "suv" then "SUV"
+				        else if Text.Contains ( b, "hatchback" ) then "Hatchback"
+				        else if Text.Contains ( b, "minivan" ) then "Minivan"
+				        else if Text.Contains ( b, "convertible" ) then "Convertible"
+				        else if Text.Contains ( b, "coupe" ) or b = "koup" then "Coupe"
+				        else if Text.Contains ( b, "wagon" ) then "Wagon"
+				        else if Text.Contains ( b, "cab" ) or b = "supercrew" then "Pickup"
+				        else "Van", type text ),
+				    Ustunlar = Table.SelectColumns ( Guruh, { "year", "make", "model", "trim", "body", "Body Group", "transmission", "vin", "state", "condition", "odometer", "color", "interior", "seller", "mmr", "sellingprice", "saledate" } )
+				in
+				    Ustunlar
+
+	annotation PBI_ResultType = Table
